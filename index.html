@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketGenius - Assistant Marketing</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0b091b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  background: #15112a;
+  border-bottom: 1px solid #382b55;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+header span {
+  color: #a855f7;
+}
+
+.container {
+  max-width: 800px;
+  margin: 55px auto;
+  padding: 20px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.hero h1 span {
+  color: #b56aff;
+}
+
+.hero p {
+  color: #bdb6d1;
+  line-height: 1.6;
+}
+
+.card {
+  background: #19152e;
+  border: 1px solid #40315f;
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.card h2 {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin: 17px 0 8px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #51416f;
+  border-radius: 10px;
+  background: #0e0b20;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 90px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#7025ed,#b52fff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#result {
+  background: #100d20;
+  border: 1px solid #40315f;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 20px;
+  min-height: 100px;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+✦ Market<span>Genius</span>
+</header>
+
+<div class="container">
+
+<section class="hero">
+<p>TON ASSISTANT MARKETING INTELLIGENT</p>
+<h1>Développe ton business avec <span>l'IA</span></h1>
+<p>Crée des publicités pour attirer plus de clients et développer ton entreprise.</p>
+</section>
+
+<section class="card">
+
+<h2>✨ Générateur de publicités</h2>
+
+<label>Nom de ton produit</label>
+<input id="product" placeholder="Exemple : chaussures">
+
+<label>Ton public cible</label>
+<input id="audience" placeholder="Exemple : jeunes, sportifs">
+
+<label>Choisis ton réseau social</label>
+<select id="platform">
+<option>Instagram</option>
+<option>Facebook</option>
+<option>TikTok</option>
+<option>WhatsApp</option>
+<option>LinkedIn</option>
+</select>
+
+<label>Avantage de ton produit</label>
+<textarea id="benefit" placeholder="Pourquoi les clients doivent-ils acheter ton produit ?"></textarea>
+
+<button onclick="generateAd()">Générer ma publicité ✨</button>
+
+<div id="result">Ta publicité apparaîtra ici...</div>
+
+<button onclick="copyAd()">📋 Copier ma publicité</button>
+
+</section>
+</div>
+
+<footer>
+MarketGenius © 2026<br>
+Crée. Prospère. Grandis.
+</footer>
+
+<script>
+function generateAd() {
+
+const product = document.getElementById("product").value.trim();
+const audience = document.getElementById("audience").value.trim();
+const platform = document.getElementById("platform").value;
+const benefit = document.getElementById("benefit").value.trim();
+
+if (!product) {
+alert("Entre d'abord le nom de ton produit !");
+return;
+}
+
+let ad = "✨ DÉCOUVRE " + product.toUpperCase() + " !\n\n";
+
+ad += "Tu recherches " + product + " ? ";
+ad += "Nous avons quelque chose pour toi !\n\n";
+
+if (benefit) {
+ad += "⭐ Notre avantage : " + benefit + "\n\n";
+}
+
+if (audience) {
+ad += "🎯 Idéal pour : " + audience + "\n\n";
+}
+
+ad += "Ne manque pas cette occasion !\n";
+ad += "Contacte-nous dès maintenant sur " + platform + ".\n\n";
+
+ad += "#Business #Promotion #Nouveauté";
+
+document.getElementById("result").innerText = ad;
+}
+
+function copyAd() {
+const text = document.getElementById("result").innerText;
+
+if (navigator.clipboard) {
+navigator.clipboard.writeText(text)
+.then(() => alert("Publicité copiée !"))
+.catch(() => alert("Copie impossible. Essaie de sélectionner le texte."));
+} else {
+alert("Sélectionne le texte pour le copier.");
+}
+}
+</script>
+
+</body>
+</html>
